@@ -95,14 +95,12 @@ nav:
       Organizr ⚙️: themes/organizr.md
       Unraid ⚙️: themes/unraid.md
       Ombi ⚙️: themes/ombi.md
-      Gitea ⚙️: themes/gitea.md
       Pihole ⚠️: themes/pihole.md
       Dozzle ⚠️: themes/dozzle.md
       Bitwarden ⚠️: themes/bitwarden.md
       Vaultwarden ⚠️: themes/bitwarden/#vaultwarden
       Authelia ⚠️: themes/authelia.md
       Nzbhydra2: themes/nzbhydra2.md
-      Portainer: themes/portainer.md
       Guacamole: themes/guacamole.md
       Netdata: themes/netdata.md
       Requestrr: themes/requestrr.md
@@ -118,6 +116,8 @@ nav:
       Uptime-Kuma: themes/uptime-kuma.md
       Docmost: themes/docmost.md
       LLDAP: themes/lldap.md
+      Gitea ❌⚙️: themes/gitea.md
+      Portainer ❌: themes/portainer.md
       TheLounge ❌🐳: themes/thelounge.md
       Grafana ❌⚙️: themes/grafana.md
       Monitorr ❌⚙️: themes/monitorr.md
