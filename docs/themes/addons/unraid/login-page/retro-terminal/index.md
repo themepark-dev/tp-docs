@@ -66,9 +66,11 @@ Set the values to what you like, and click `Save Changes`
 
 To have the script applied at every boot, set the schedule to `At Startup of Array`
 
-Now just click `Run Script` and it will print some text in the window.
+Now just click `Run Script`. When it is done, it prints this line:
 
-![log](../assets/log.png)
+```text
+Login theme set to retro-terminal/green.css.
+```
 
 Thats it.. logout and have a look at your new theme :)
 
