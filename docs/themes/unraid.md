@@ -4,76 +4,60 @@
 
 {% include-markdown "../themes/installation.md" %}
 
-#### Theme Engine
+#### User Scripts
 
-1. Install the [Theme Engine](https://forums.unraid.net/topic/87126-plugin-theme-engine-a-webgui-styler/) plugin from the CA appstore and open it.
-2. Set `Base Theme` to black
-3. Enable `Advanced View`
-4. Set `Enable Theme Engine:` to `No`
-5. Scroll down and set `Enable custom styling (below):` to `Yes`
-6. Add the HTML below in the `Custom styling (advanced):` textarea. Remember to change `<THEME>` to the theme you want in lowercase.
+This setup needs Unraid 7.0 or later. If you use the Theme Engine plugin, uninstall it first.
 
-7. **Optional:** Go to `Settings` -> `Display Settings` and set `Header custom text color:` to `FFF` and `Header custom background color:` to `000`
+1. In `Settings` -> `Display Settings`, set `Dynamix color theme` to `Black`.
+2. In `Apps`, search for `User Scripts` and install it.
+3. Open `Settings` -> `User Scripts` and select `Add New Script`. Name it `theme-park`.
+4. Select the gear icon next to the script, then select `Edit Script`.
+5. Replace the contents with [custom_theme.sh](https://github.com/themepark-dev/theme.park/blob/master/css/addons/unraid/custom_theme.sh).
+6. Set `THEME` to the theme name in lowercase, then save the script.
+7. Set the schedule to `At Startup of Array` and select `Apply`.
+8. Select `Run Script`, then reload the page with `Ctrl+Shift+R`.
 
-```html
-</style>
-<link type="text/css" rel="Stylesheet" href="https://theme-park.dev/css/base/unraid/<THEME>.css" />
+```bash
+THEME="nord"
+DOMAIN="theme-park.dev"
+SCHEME="https"
+LOCAL_SOURCE=""
+DISABLE_THEME="false"
 ```
 
-#### Local Theme-Park CSS
+To change the theme, edit `THEME` and run the script again. To remove it, set `DISABLE_THEME` to `true` and run the script.
 
-This documentation provides instructions on how to use the Theme-Park Theme CSS Synchronization script to synchronize the CSS files needed for the theme-park.dev Unraid theme. The script ensures that the CSS files are correctly placed in the Dynamix CSS styles folder and updates references in the CSS files so they can be loaded locally in the Unraid GUI.
+The script downloads the CSS files from `theme-park.dev` and installs them on your server. Your browser does not load anything from `theme-park.dev`. Each run gets the latest version of the theme. If the download fails, the script uses the copy that it saved on the boot drive.
 
-##### Installation
+Unraid loads its web interface into RAM at every boot, so the script must run after each reboot. Until the array starts, you see the standard Unraid theme.
 
-1. Download the script file from the [GitHub repository](https://github.com/themepark-dev/theme.park/tree/master/css/addons/unraid/local.sh).
-2. Save the script file to a location on your Unraid server.
+**Optional:** In `Settings` -> `Display Settings`, set `Header custom text color` to `FFF` and `Header custom background color` to `000`.
 
-##### Usage
+##### Use your own CSS files
 
-1. Open the downloaded script file in a text editor.
-2. Locate the `root_source_folder` variable and change it to point to your desired source directory for the CSS files.
-3. Save the changes to the script file.
+If you host theme.park yourself, set `DOMAIN` and `SCHEME` to your own address.
 
-##### Running the Script
+The script can also copy the files from a folder on your server and download nothing:
 
-###### Using User Scripts Plugin
+1. Download the [live branch](https://github.com/themepark-dev/theme.park/archive/refs/heads/live.zip) and extract it on your server. The other branches and the releases do not contain the theme files.
+2. Set `LOCAL_SOURCE` to its `css` folder, such as `/mnt/user/appdata/theme.park-live/css`.
+3. Run the script again. Also run it each time you update the files.
 
-1. If not already installed, install the `User Scripts` plugin from the Unraid Community Applications.
-2. Open the "User Scripts" plugin and create a new script.
-3. Give the script a name (e.g., "Theme-Park CSS Sync").
-4. In the script content section, paste the script code and update the variable for your specific system.
-5. Save the script and configure it to run on array start or as needed.
+#### Unraid Themer
 
-###### Manually Running the Script
+You can also load the theme with the [Unraid Themer](https://github.com/benjaminmue/unraid-themer) plugin. Use it if you want to add your own CSS or change the icons. Do not use it together with the script.
 
-1. Open a terminal or SSH session to your Unraid server.
-2. Navigate to the location where you saved the script file.
-3. Make the script file executable with the command: `chmod +x local.sh`
-4. Update the script for your specific file system.
-5. Run the script with the command: `./local.sh`
-6. The script will perform the synchronization and update references.
+1. Install `Unraid Themer` from `Apps`, then open `Settings` -> `Unraid Themer`.
+2. Set `Enable Unraid Themer` to `Yes`.
+3. Set `Theme preset` to `None (custom CSS only)`.
+4. Paste the line below into `Custom CSS overrides`. Replace `<THEME>` with the theme name in lowercase.
+5. Select `Apply`, then reload the page with `Ctrl+Shift+R`.
 
-##### Using the Theme Engine Plugin
-
-After running the script to synchronize the CSS files, you can use the `Theme Engine` plugin to customize the styling of your Unraid web interface. Here's an example of how you can include the copied CSS files in your HTML head using the `Theme Engine` plugin:
-
-```html
-<!-- Example for Theme Engine plugin -->
-<style>
-  <link type="text/css" rel="stylesheet" href="/webGui/styles/theme-park/css/base/unraid/nord.css" />
-</style>
+```css
+@import url("https://theme-park.dev/css/base/unraid/<THEME>.css");
 ```
 
-Simply add this code snippet within the HTML `<head>` section of your web interface to apply the custom styling.
-
-For more information about using the `Theme Engine` plugin, refer to the plugin's documentation.
-
----
-
-**Note:** Always make sure to back up your files and configurations before making any changes to your Unraid setup.
-
-For the latest updates and more information, you can visit the [GitHub repository](https://github.com/themepark-dev/theme.park/tree/master/css/addons/unraid/local.sh).
+Put your own CSS below the `@import` line. Browsers ignore an `@import` that comes after other rules.
 
 {% include-markdown "../themes/addons/addons.md" %}
 
