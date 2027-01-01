@@ -43,6 +43,7 @@ TYPE="retro-terminal"
 THEME="green.css"
 DOMAIN="theme-park.dev"
 SCHEME="https"
+LOCAL_SOURCE=""
 ADD_JS="true"
 JS="custom_text_header.js"
 DISABLE_THEME="false"
@@ -65,9 +66,11 @@ Set the values to what you like, and click `Save Changes`
 
 To have the script applied at every boot, set the schedule to `At Startup of Array`
 
-Now just click `Run Script` and it will print some text in the window.
+Now just click `Run Script`. When it is done, it prints this line:
 
-![log](../assets/log.png)
+```text
+Login theme set to retro-terminal/green.css.
+```
 
 Thats it.. logout and have a look at your new theme :)
 
@@ -92,9 +95,11 @@ Set `ADD_JS`to `"true"` to enable or `"false"` to omit the javascript.
 
 ## FAQ
 
-### Backups
+### Where does the login page load the theme from?
 
-The script will create a backup of the login.php file if one does not exist.
+On Unraid 7.2 or later, the script downloads the theme and the login page loads it from your server. The browser does not load anything from other sites. Older versions of Unraid block local files before you sign in, so there the login page loads the theme from `DOMAIN`.
+
+The script also saves a copy on the boot drive, without the videos. If the download fails after a reboot, it uses that copy.
 
 ### Uninstall/Restore the original
 
@@ -106,9 +111,7 @@ Of course!  Just clone the repo into your webserver. Remember to change the `DOM
 
 ### My server is not connected to the internet! How can I add this?
 
-With the current version of the bash script, that is not possible as it injects the stylesheet using the a URL and not a file path.
-However, nothing is stopping you from just doing some small changes to the script and replace the `href` urls to the path you stored the files.
-I will try and create a version of the script that is made for local hosting in the future.
+On another computer, download the [live branch](https://github.com/themepark-dev/theme.park/archive/refs/heads/live.zip) and copy it to your server. Set `LOCAL_SOURCE` to its `css` folder, such as `/mnt/user/appdata/theme.park-live/css`. The fonts come from other sites, so the login page uses a standard font without them.
 
 ### 🤬 I hate the flickering!! 🤬
 
